@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Multi-Level Approval Workflow - ADIB Property Valuation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+    <div class="flex flex-col h-screen overflow-hidden">
+        <!-- Top Navigation Bar -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 dark:border-white/5 bg-white dark:bg-background-dark px-10 py-3 z-20">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-[#111418] dark:text-white">
+                    <div class="size-6 text-primary">
+                        <span class="material-symbols-outlined text-3xl">domain_verification</span>
+                    </div>
+                    <h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ADIB
+                        Property Valuation</h2>
+                </div>
+                <div class="flex items-center gap-9">
+                    <a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                        href="../executive_dashboard_&_kpis/code.html">Dashboard</a>
+                    <a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                        href="../valuation_&_reinstatement_engine/code.html">Valuations</a>
+                    <a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary"
+                        href="code.html">Approvals</a>
+                    <a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                        href="../submission_&_portal_integration/code.html">Submissions</a>
+                </div>
+            </div>
+            <div class="flex flex-1 justify-end gap-6 items-center">
+                <label class="flex flex-col min-w-40 !h-10 max-w-64">
+                    <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                        <div class="text-[#617589] flex border-none bg-[#f0f2f4] dark:bg-white/10 items-center justify-center pl-4 rounded-l-lg"
+                            data-icon="MagnifyingGlass">
+                            <span class="material-symbols-outlined text-lg">search</span>
+                        </div>
+                        <input
+                            class="form-input flex w-full min-w-0 flex-1 border-none bg-[#f0f2f4] dark:bg-white/10 text-[#111418] dark:text-white focus:ring-0 h-full placeholder:text-[#617589] px-4 rounded-r-lg pl-2 text-sm font-normal"
+                            placeholder="Search report ID..." value="" />
+                    </div>
+                </label>
+                <div class="flex gap-2">
+                    <button
+                        class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-white/10 text-[#111418] dark:text-white">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="h-10 w-10 bg-center bg-no-repeat bg-cover rounded-full border border-primary/20"
+                        data-alt="Manager profile picture"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGB5ModIXciBPqvcELKg4ApStw5PMZA4dywZ4bzlk2dlxFSXKxry8NC_l2SYqEOnvTV_K06wBp5PgIMJfAbXqM_b9jTPK5wgAPYzWL_1vBqbkvb8n4KMCNxwZ-o5srxky9M0CSNdJTG9N6xPtur04DDdFnrQAPax6zIruaIxCyJh-pml0c9JMHhahvHtAumijmg_mVZ7KsgCW0w2J0ZraNAvIdqtywuZW14G4d4og7fiMpcIRmKud5FiRAvYBAq7lWNe26nOEDocJ_");'>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Area -->
+        <main class="flex flex-1 overflow-hidden">
+            <!-- Left Sidebar Navigation (Minified) -->
+            <div
+                class="w-16 border-r border-solid border-[#f0f2f4] dark:border-white/5 bg-white dark:bg-background-dark flex flex-col items-center py-4 gap-6">
+                <span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">description</span>
+                <span
+                    class="material-symbols-outlined text-[#617589] p-2 hover:bg-background-light dark:hover:bg-white/5 rounded-lg cursor-pointer">history</span>
+                <span
+                    class="material-symbols-outlined text-[#617589] p-2 hover:bg-background-light dark:hover:bg-white/5 rounded-lg cursor-pointer">attach_file</span>
+                <span
+                    class="material-symbols-outlined text-[#617589] p-2 hover:bg-background-light dark:hover:bg-white/5 rounded-lg cursor-pointer">analytics</span>
+            </div>
+            <!-- Central Workspace -->
+            <div class="flex-1 flex flex-col overflow-y-auto bg-background-light dark:bg-background-dark p-6 gap-6">
+                <!-- Approval Ladder Tracker -->
+                <div
+                    class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-[#f0f2f4] dark:border-white/5">
+                    <div class="flex items-center justify-between px-4 max-w-4xl mx-auto">
+                        <div class="flex items-center gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="bg-green-500 text-white rounded-full p-1.5">
+                                    <span class="material-symbols-outlined text-base">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <p class="text-[#111418] dark:text-white text-sm font-bold">Valuer Submission</p>
+                                <p class="text-[#617589] text-xs">Completed Oct 24</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 h-px bg-green-500/30 mx-4"></div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="bg-green-500 text-white rounded-full p-1.5">
+                                    <span class="material-symbols-outlined text-base">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <p class="text-[#111418] dark:text-white text-sm font-bold">Manager 1 Review</p>
+                                <p class="text-[#617589] text-xs">Completed Oct 25</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 h-px bg-[#dbe0e6] dark:bg-white/10 mx-4"></div>
+                        <div class="flex items-center gap-3 opacity-100">
+                            <div class="flex flex-col items-center">
+                                <div class="bg-primary text-white rounded-full p-1.5">
+                                    <span class="material-symbols-outlined text-base">pending</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <p class="text-[#111418] dark:text-white text-sm font-bold">Director Approval</p>
+                                <div class="flex items-center gap-1">
+                                    <span
+                                        class="bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Required
+                                        &gt;50M AED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Report Content Area -->
+                <div
+                    class="bg-white dark:bg-background-dark flex-1 rounded-xl shadow-lg border border-[#f0f2f4] dark:border-white/5 overflow-hidden flex flex-col">
+                    <div
+                        class="p-6 border-b border-[#f0f2f4] dark:border-white/5 flex justify-between items-center bg-gray-50/50 dark:bg-white/5">
+                        <div>
+                            <h2 class="text-xl font-bold text-[#111418] dark:text-white">Valuation Report Preview</h2>
+                            <p class="text-[#617589] text-sm font-medium">Report ID: #ADIB-VAL-2023-4421</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 border border-[#dbe0e6] dark:border-white/20 rounded-lg text-sm font-bold text-[#111418] dark:text-white bg-white dark:bg-transparent">
+                                <span class="material-symbols-outlined text-lg">download</span>
+                                PDF
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 border border-[#dbe0e6] dark:border-white/20 rounded-lg text-sm font-bold text-[#111418] dark:text-white bg-white dark:bg-transparent">
+                                <span class="material-symbols-outlined text-lg">print</span>
+                                Print
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-8 overflow-y-auto space-y-8">
+                        <!-- Property Overview Card -->
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3 aspect-video md:aspect-square bg-center bg-no-repeat bg-cover rounded-xl shadow-inner border border-[#f0f2f4] dark:border-white/5"
+                                data-alt="Luxury villa on Palm Jumeirah with private pool"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPEWRhY7L7ckvjk2lIiCYbG1YhLX3h1OzpMl1P_m-XWxI02Y2tYsz6oyzCXPqLpWGqzaeb5t8XteWdF4vC9GwtAM6n3N8GI1YNBUGx9nFbT2oXU9HP4ypNl4cn7x4U_s_R9g8ISWX1J8e4ypNs0MMOSi9jbdWQP2zvk68VPt-PezyN442rjIcmuSJKpmgYHdYM7fB5L2i28owP2wx6voxyoW5sf39q0IcAFCrjsZOoYNZTHuGtZw6N6IINI8Yb4EJyW3D1Yf2Ukisa");'>
+                            </div>
+                            <div class="flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span
+                                            class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-xs">verified</span> Government
+                                            Verified
+                                        </span>
+                                        <span
+                                            class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full font-bold flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-xs">bolt</span> AI Powered
+                                        </span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">Villa 42 - Frond
+                                        K, Palm Jumeirah</h3>
+                                    <p class="text-[#617589] text-base leading-relaxed">
+                                        Exclusive waterfront property featuring 6 bedrooms, private beach access, and
+                                        state-of-the-art home automation. Title deed verified via DLD blockchain
+                                        integration.
+                                    </p>
+                                </div>
+                                <div class="mt-4 grid grid-cols-2 gap-4">
+                                    <div
+                                        class="p-4 bg-background-light dark:bg-white/5 rounded-lg border border-[#f0f2f4] dark:border-white/5">
+                                        <p class="text-xs text-[#617589] font-bold uppercase">Estimated Market Value</p>
+                                        <p class="text-2xl font-black text-primary">55,000,000 AED</p>
+                                    </div>
+                                    <div
+                                        class="p-4 bg-background-light dark:bg-white/5 rounded-lg border border-[#f0f2f4] dark:border-white/5">
+                                        <p class="text-xs text-[#617589] font-bold uppercase">Price per Sq.Ft</p>
+                                        <p class="text-2xl font-black text-[#111418] dark:text-white">4,583 AED</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Technical Details -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#f0f2f4] dark:border-white/5">
+                            <div>
+                                <h4
+                                    class="text-sm font-bold text-[#111418] dark:text-white flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary">straighten</span>
+                                    Plot Details
+                                </h4>
+                                <ul class="text-sm space-y-2 text-[#617589]">
+                                    <li class="flex justify-between"><span>Plot Area:</span> <span
+                                            class="font-bold text-[#111418] dark:text-white">12,000 sq.ft</span></li>
+                                    <li class="flex justify-between"><span>Built-up Area:</span> <span
+                                            class="font-bold text-[#111418] dark:text-white">8,500 sq.ft</span></li>
+                                    <li class="flex justify-between"><span>Usage:</span> <span
+                                            class="font-bold text-[#111418] dark:text-white">Residential</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4
+                                    class="text-sm font-bold text-[#111418] dark:text-white flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary">location_on</span>
+                                    Location Analysis
+                                </h4>
+                                <div class="h-24 w-full bg-slate-200 dark:bg-white/10 rounded-lg overflow-hidden relative"
+                                    data-location="Dubai Palm Jumeirah" style="">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent">
+                                    </div>
+                                    <div class="flex items-center justify-center h-full">
+                                        <span class="material-symbols-outlined text-primary/50 text-4xl">map</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4
+                                    class="text-sm font-bold text-[#111418] dark:text-white flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary">shield</span>
+                                    Security Status
+                                </h4>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-xs font-medium text-green-600">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        DLD Title Deed Match
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs font-medium text-green-600">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        No Outstanding Liabilities
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs font-medium text-amber-600">
+                                        <span class="material-symbols-outlined text-sm">info</span>
+                                        AI Confidence Score: 98.4%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom Action Bar -->
+                    <div
+                        class="mt-auto p-4 border-t border-[#f0f2f4] dark:border-white/5 bg-white dark:bg-background-dark flex justify-between items-center z-10">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-amber-500">warning</span>
+                            <p class="text-sm text-[#617589]">This valuation exceeds 50M AED. High-level approval
+                                required.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <button
+                                class="flex items-center gap-2 px-6 py-2.5 rounded-lg border border-[#dbe0e6] dark:border-white/20 text-[#111418] dark:text-white font-bold hover:bg-[#f0f2f4] dark:hover:bg-white/5 transition-colors">
+                                <span class="material-symbols-outlined">edit_note</span>
+                                Request Revision
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-8 py-2.5 rounded-lg bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                                <span class="material-symbols-outlined">digital_out_of_home</span>
+                                Approve &amp; Sign
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Collaborative Sidebar -->
+            <div
+                class="w-80 border-l border-solid border-[#f0f2f4] dark:border-white/5 bg-white dark:bg-background-dark flex flex-col">
+                <div class="p-4 border-b border-[#f0f2f4] dark:border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">chat</span>
+                        <h3 class="font-bold text-[#111418] dark:text-white">Collaboration</h3>
+                    </div>
+                    <span
+                        class="text-xs font-bold text-[#617589] bg-background-light dark:bg-white/5 px-2 py-1 rounded">3
+                        Messages</span>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-6">
+                    <!-- Threaded Comment -->
+                    <div class="flex gap-3">
+                        <div class="h-8 w-8 rounded-full bg-slate-200 shrink-0" data-alt="Valuer avatar"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWO_s0CHAl2zpZP9FbMwjQ4NnGLFKMiYzIuonU7TXMc0RdylXAFqocDLinadVSlbdhn2zz0JhqanRHot5fAaNsgelOcEc-QEUVN1JbKZ5UY1vzhIGNUaVZAmBBGB3lWjft-FsG7LDhLbGeGb2H_-gtvgIGaOEMr_O4wUmBxOX7rxn_yYxlLuoNNWHviiQEDNJOsM8jSvAg7mdnHhfckIAm-SnC0Z9hz5uNtmwJsvH1E7P4LAooFq4_DWA4kIZNpy_DnyQC1eEKmLMz"); background-size: cover;'>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-xs font-bold text-[#111418] dark:text-white">Ahmed Al-Maktoum</span>
+                                <span class="text-[10px] text-[#617589]">Oct 24, 09:15 AM</span>
+                            </div>
+                            <div
+                                class="p-3 rounded-r-lg rounded-bl-lg bg-background-light dark:bg-white/5 border border-[#f0f2f4] dark:border-white/5 text-sm text-[#111418] dark:text-white/80">
+                                Valuation completed. Comparable market analysis attached from Q3 data.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 flex-row-reverse">
+                        <div
+                            class="h-8 w-8 rounded-full bg-primary/20 shrink-0 flex items-center justify-center text-primary font-bold text-xs">
+                            SM</div>
+                        <div class="flex flex-col gap-1 items-end">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-[10px] text-[#617589]">Oct 25, 11:30 AM</span>
+                                <span class="text-xs font-bold text-[#111418] dark:text-white">Sarah Miller
+                                    (Manager)</span>
+                            </div>
+                            <div
+                                class="p-3 rounded-l-lg rounded-br-lg bg-primary/10 border border-primary/20 text-sm text-[#111418] dark:text-white/80">
+                                Checked the deed status. AI assessment looks consistent with market trends. Moving to
+                                Director approval.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="h-8 w-8 rounded-full bg-slate-200 shrink-0" data-alt="Director avatar"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD27erZvBhbJo_eI65rgDevoE7B-O1Ao94ZccdC2w8YDYH60enf_p7qzNvGL7U6hf3_U3n9s_Vj00O0_x9xIEjwDbJ3hAbUPq5XOJiDQ-_91rrU5CZscgX0tgx4iohPcr5pvb5_gWi5_8Yvu8x6HzCQuQVNypL4i9gE3VjoJ_yHmhRFMP7dcWfQpO-6iuRvIHrjw1I2Z5xX2zdHLqw5twwJn7-TZ4j2Sq_FSs2lPZ3b48qAOkAz9hZbUDdIoWpnEW5SanS_FozNaUpN"); background-size: cover;'>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-xs font-bold text-[#111418] dark:text-white">John Davis
+                                    (Director)</span>
+                                <span class="text-[10px] text-[#617589]">Just now</span>
+                            </div>
+                            <div
+                                class="p-3 rounded-r-lg rounded-bl-lg bg-background-light dark:bg-white/5 border border-dashed border-[#dbe0e6] dark:border-white/20 text-sm text-[#617589] italic">
+                                Reviewing high-value plot specific details...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-[#f0f2f4] dark:border-white/5">
+                    <div class="relative">
+                        <textarea
+                            class="w-full rounded-lg border-[#dbe0e6] dark:border-white/10 dark:bg-white/5 dark:text-white text-sm focus:ring-primary focus:border-primary resize-none pr-10"
+                            placeholder="Add a comment..." rows="3"></textarea>
+                        <button class="absolute bottom-2 right-2 text-primary">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

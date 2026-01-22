@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Valuation &amp; Reinstatement Engine | ADIB</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+    <!-- Top Navigation Bar -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+        <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 text-[#111418] dark:text-white">
+                <div class="size-6 text-primary">
+                    <span class="material-symbols-outlined text-3xl">account_balance</span>
+                </div>
+                <h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ADIB
+                    Valuation Engine</h2>
+            </div>
+            <label class="flex flex-col min-w-40 !h-10 max-w-64">
+                <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                    <div class="text-[#617589] flex border-none bg-[#f0f2f4] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg"
+                        data-icon="search">
+                        <span class="material-symbols-outlined text-xl">search</span>
+                    </div>
+                    <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f2f4] dark:bg-slate-800 focus:border-none h-full placeholder:text-[#617589] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal"
+                        placeholder="Search Property ID..." value="" />
+                </div>
+            </label>
+        </div>
+        <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary"
+                    href="../executive_dashboard_&_kpis/code.html">Dashboard</a>
+                <a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary"
+                    href="code.html">Valuations</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary"
+                    href="../multi-level_approval_workflow/code.html">Approvals</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary"
+                    href="../submission_&_portal_integration/code.html">Submissions</a>
+            </div>
+            <button
+                class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+                <span class="truncate">New Valuation</span>
+            </button>
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700"
+                data-alt="User profile avatar placeholder"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC61uWqDyZGco7exuvLgEcRmvWAl3RVFAjtauNXcE-LbJ5umFcvmfW-qfe62VuL_IzRSSpEQNkcH8e-QrSbeUtlvAib17bKGr_6SyiPHezkvNq-RGxMRKrfjUxhehj0m6opnx5dsdQbCU51QV9msRlLztgOY3DaoMsnIlZzQzzyT-1Ga4ncsXEv3_Bcj8l4HWHDk4VuyW9IJrNIsL8z46C4Anzcw8S-IowBmfdHQ4tCN9r8mr1W_kpUbVh6LRjc3HbeZ-OXv0bKgymE");'>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1440px] mx-auto p-6 lg:px-10">
+        <!-- Breadcrumbs -->
+        <div class="flex flex-wrap gap-2 py-2">
+            <a class="text-[#617589] text-sm font-medium leading-normal hover:text-primary" href="#">Valuation Hub</a>
+            <span class="text-[#617589] text-sm font-medium leading-normal">/</span>
+            <span class="text-[#111418] dark:text-slate-400 text-sm font-medium leading-normal">Active Session</span>
+            <span class="text-[#617589] text-sm font-medium leading-normal">/</span>
+            <span class="text-primary text-sm font-bold leading-normal">Valuation &amp; Reinstatement Engine</span>
+        </div>
+        <!-- Page Heading -->
+        <div class="flex flex-wrap justify-between items-end gap-3 py-6">
+            <div class="flex min-w-72 flex-col gap-1">
+                <p class="text-[#111418] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">
+                    Valuation &amp; Reinstatement Engine</p>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-lg">location_on</span>
+                    <p class="text-[#617589] text-sm font-normal leading-normal">Property ID: <span
+                            class="font-bold text-[#111418] dark:text-slate-300">ADIB-DXB-9921</span> | Location: <span
+                            class="font-bold text-[#111418] dark:text-slate-300">Downtown Dubai, Burj Khalifa
+                            District</span></p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button
+                    class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center rounded-lg h-10 px-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#111418] dark:text-white text-sm font-bold shadow-sm">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span class="truncate">Export Data</span>
+                </button>
+                <button
+                    class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-md">
+                    <span class="material-symbols-outlined text-sm">description</span>
+                    <span class="truncate">Generate Draft Valuation &amp; Insurance Report</span>
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Section: Comparable Analysis -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <div
+                        class="flex flex-wrap items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
+                        <h2 class="text-[#111418] dark:text-white text-lg font-bold">Comparable Analysis</h2>
+                        <div class="flex gap-2">
+                            <div
+                                class="flex h-7 items-center gap-x-1.5 rounded-full bg-green-50 dark:bg-green-900/20 px-3 text-green-700 dark:text-green-400 border border-green-100 dark:border-green-800">
+                                <span class="relative flex h-2 w-2">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                </span>
+                                <p class="text-[10px] font-bold uppercase tracking-wider">Live DLD Feed</p>
+                            </div>
+                            <div
+                                class="flex h-7 items-center gap-x-1.5 rounded-full bg-primary/10 px-3 text-primary border border-primary/20">
+                                <span class="material-symbols-outlined text-sm">database</span>
+                                <p class="text-[10px] font-bold uppercase tracking-wider">Reidin Active</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 p-4 bg-background-light dark:bg-slate-800/50">
+                        <div
+                            class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-700 px-3 border border-slate-200 dark:border-slate-600">
+                            <span class="material-symbols-outlined text-sm text-primary">filter_list</span>
+                            <p class="text-[#111418] dark:text-slate-200 text-xs font-medium">Verified Only</p>
+                        </div>
+                        <div
+                            class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-700 px-3 border border-slate-200 dark:border-slate-600">
+                            <span class="material-symbols-outlined text-sm">calendar_month</span>
+                            <p class="text-[#111418] dark:text-slate-200 text-xs font-medium">Last 6 Months</p>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="bg-slate-50 dark:bg-slate-800/80 text-[#617589] text-[11px] uppercase tracking-wider font-bold">
+                                    <th class="p-4 border-b border-slate-100 dark:border-slate-800">Property Details
+                                    </th>
+                                    <th class="p-4 border-b border-slate-100 dark:border-slate-800 text-right">Size
+                                        (SqFt)</th>
+                                    <th class="p-4 border-b border-slate-100 dark:border-slate-800 text-right">Sale
+                                        Price</th>
+                                    <th class="p-4 border-b border-slate-100 dark:border-slate-800 text-right">
+                                        Price/SqFt</th>
+                                    <th class="p-4 border-b border-slate-100 dark:border-slate-800 text-center">Source
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr
+                                    class="border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-[#111418] dark:text-white">Burj Vista Tower 1</p>
+                                        <p class="text-xs text-[#617589]">Unit 4402 | 3BR + Maid</p>
+                                    </td>
+                                    <td class="p-4 text-right font-medium">1,850</td>
+                                    <td class="p-4 text-right font-bold text-primary">AED 4,250,000</td>
+                                    <td class="p-4 text-right text-[#617589]">AED 2,297</td>
+                                    <td class="p-4 text-center">
+                                        <span
+                                            class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">DLD</span>
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-[#111418] dark:text-white">The Address Residences</p>
+                                        <p class="text-xs text-[#617589]">Sky Collection | 4BR</p>
+                                    </td>
+                                    <td class="p-4 text-right font-medium">2,100</td>
+                                    <td class="p-4 text-right font-bold text-primary">AED 5,800,000</td>
+                                    <td class="p-4 text-right text-[#617589]">AED 2,761</td>
+                                    <td class="p-4 text-center">
+                                        <span
+                                            class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300">REIDIN</span>
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-[#111418] dark:text-white">Opera Grand</p>
+                                        <p class="text-xs text-[#617589]">Unit 1205 | 2BR Premium</p>
+                                    </td>
+                                    <td class="p-4 text-right font-medium">1,450</td>
+                                    <td class="p-4 text-right font-bold text-primary">AED 3,100,000</td>
+                                    <td class="p-4 text-right text-[#617589]">AED 2,137</td>
+                                    <td class="p-4 text-center">
+                                        <span
+                                            class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">DLD</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Azure OpenAI Box -->
+                <div
+                    class="bg-gradient-to-br from-[#137fec]/10 to-indigo-500/10 dark:from-primary/20 dark:to-indigo-500/20 rounded-xl border border-primary/20 p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <span class="material-symbols-outlined text-8xl">auto_awesome</span>
+                    </div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-primary p-2 rounded-lg text-white">
+                            <span class="material-symbols-outlined text-xl">psychology</span>
+                        </div>
+                        <div>
+                            <h3 class="text-[#111418] dark:text-white font-bold leading-tight">Azure OpenAI Indicative
+                                Range</h3>
+                            <p class="text-[#617589] text-xs">AI-suggested valuation based on real-time market sentiment
+                                &amp; historical volatility</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div
+                            class="bg-white/60 dark:bg-slate-800/60 p-4 rounded-lg border border-white dark:border-slate-700">
+                            <p class="text-xs font-bold text-[#617589] uppercase tracking-wider mb-1">Lower Bound</p>
+                            <p class="text-xl font-black text-slate-700 dark:text-slate-300">AED 3.85M</p>
+                        </div>
+                        <div class="bg-primary/10 p-4 rounded-lg border border-primary/30">
+                            <p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">AI Mid Point</p>
+                            <p class="text-xl font-black text-primary">AED 4.12M</p>
+                        </div>
+                        <div
+                            class="bg-white/60 dark:bg-slate-800/60 p-4 rounded-lg border border-white dark:border-slate-700">
+                            <p class="text-xs font-bold text-[#617589] uppercase tracking-wider mb-1">Upper Bound</p>
+                            <p class="text-xl font-black text-slate-700 dark:text-slate-300">AED 4.45M</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Section: Reinstatement Cost Calculator -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm h-full flex flex-col">
+                    <div class="flex items-center gap-3 pb-6 border-b border-slate-100 dark:border-slate-800 mb-6">
+                        <div
+                            class="bg-amber-100 dark:bg-amber-900/30 p-2 rounded-lg text-amber-600 dark:text-amber-400">
+                            <span class="material-symbols-outlined text-xl">calculate</span>
+                        </div>
+                        <h2 class="text-[#111418] dark:text-white text-lg font-bold">Reinstatement Cost Calculator</h2>
+                    </div>
+                    <div class="space-y-5 flex-1">
+                        <!-- Input GIA -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-[#111418] dark:text-slate-300">Gross Internal Area
+                                (GIA)</label>
+                            <div class="relative">
+                                <input
+                                    class="w-full bg-[#f0f2f4] dark:bg-slate-800 border-none rounded-lg h-11 px-4 text-[#111418] dark:text-white font-medium focus:ring-2 focus:ring-primary"
+                                    type="number" value="1850" />
+                                <span class="absolute right-4 top-3 text-[#617589] text-xs font-bold">SQ FT</span>
+                            </div>
+                        </div>
+                        <!-- Construction Quality -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-[#111418] dark:text-slate-300">Construction
+                                Quality</label>
+                            <select
+                                class="w-full bg-[#f0f2f4] dark:bg-slate-800 border-none rounded-lg h-11 px-4 text-[#111418] dark:text-white font-medium focus:ring-2 focus:ring-primary">
+                                <option>Ultra-Luxury (Brand Residential)</option>
+                                <option selected="">Luxury / Premium Grade</option>
+                                <option>Standard / Mid-Range</option>
+                                <option>Economy / Basic</option>
+                            </select>
+                        </div>
+                        <!-- Regional Rebuild Rate (Read Only) -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <label class="text-sm font-bold text-[#111418] dark:text-slate-300">Regional Rebuild
+                                    Rate</label>
+                                <span class="text-[10px] text-green-600 font-bold flex items-center gap-1 uppercase">
+                                    <span class="material-symbols-outlined text-[12px]">verified</span> Validated
+                                </span>
+                            </div>
+                            <div
+                                class="w-full bg-slate-50 dark:bg-slate-800/30 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg h-11 px-4 flex items-center justify-between">
+                                <span class="text-xs text-[#617589]">Standardized Rate (Burj Khalifa District)</span>
+                                <span class="text-sm font-bold text-[#111418] dark:text-white">AED 850.00 / SQFT</span>
+                            </div>
+                            <p class="text-[10px] text-[#617589] leading-tight italic">Source: ADIB Asset Management
+                                Central Database (Last updated 12 hours ago)</p>
+                        </div>
+                        <button
+                            class="w-full h-11 rounded-lg border border-primary text-primary hover:bg-primary/5 transition-colors text-sm font-bold flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">refresh</span>
+                            Apply Rebuild Rates
+                        </button>
+                    </div>
+                    <!-- Calculated Output Box -->
+                    <div
+                        class="mt-8 bg-slate-900 dark:bg-primary/10 rounded-xl p-6 text-center shadow-xl border-l-4 border-primary">
+                        <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-2">Total Estimated
+                            Reinstatement Cost</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-white dark:text-primary text-4xl font-black">AED 1,572,500</span>
+                        </div>
+                        <div class="mt-3 flex items-center justify-center gap-4 border-t border-slate-800 pt-3">
+                            <div class="text-left">
+                                <p class="text-slate-500 text-[9px] uppercase font-bold">Insurance Premium Est.</p>
+                                <p class="text-slate-300 font-bold text-xs">AED 4,717 / Year</p>
+                            </div>
+                            <div class="h-6 w-px bg-slate-800"></div>
+                            <div class="text-left">
+                                <p class="text-slate-500 text-[9px] uppercase font-bold">Cost Per SQFT</p>
+                                <p class="text-slate-300 font-bold text-xs">AED 850.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Property Visual Map Placeholder -->
+        <div
+            class="mt-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 h-64 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                data-alt="Modern satellite map view of Downtown Dubai district" data-location="Downtown Dubai"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJ7x634yv98Gdc4kqhmaB7m6YWmPk7fr--KffkxojNwwU9Y_xfnyyF0WkrFbK2SqdvUQIN-eyW3gbX8FT-QEKkOi3yRf4QZSraZ87nMNHEx5njjWZJN32sblXtFqCuq0gbTHL-MKJEnOSmMOvfI9Gv4cUAwuiBryafBYnKV9Q5uTfQXF6awOU62cjn4q0IjILPLGvlOiQihuBU0oX0JPUfuqbSA1mia21TcyF3XapHIgK6blfmEyibDzPZfV2DZHD2b9S8asc-F114')">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-white">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="material-symbols-outlined text-sm">satellite_alt</span>
+                    <p class="text-xs font-bold uppercase tracking-widest">Active Site Monitoring</p>
+                </div>
+                <h4 class="text-xl font-bold">Downtown Dubai Core Zone</h4>
+            </div>
+            <div class="absolute top-4 right-4 flex gap-2">
+                <div
+                    class="bg-white/90 dark:bg-slate-800/90 backdrop-blur rounded-full px-3 py-1 text-[10px] font-bold text-primary shadow-lg border border-primary/20">
+                    SATELLITE VIEW
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-10 border-t border-slate-200 dark:border-slate-800 py-8 px-10 bg-white dark:bg-slate-900/50">
+        <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="size-6 text-slate-400">
+                    <span class="material-symbols-outlined">shield</span>
+                </div>
+                <p class="text-xs text-[#617589]">Secure Valuation Environment © 2024 Abu Dhabi Islamic Bank. All Rights
+                    Reserved.</p>
+            </div>
+            <div class="flex items-center gap-6">
+                <a class="text-xs text-[#617589] hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="text-xs text-[#617589] hover:text-primary transition-colors" href="#">Terms of Use</a>
+                <a class="text-xs text-[#617589] hover:text-primary transition-colors" href="#">Support Portal</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

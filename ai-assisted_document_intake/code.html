@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Document Intake | ADIB Property Valuation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+    <!-- Top Navigation Bar -->
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+        <div class="flex items-center gap-8">
+            <a href="../index.html" class="flex items-center gap-4 text-[#111418] dark:text-white hover:opacity-80 transition-opacity">
+                <div class="size-6 text-primary">
+                    <span class="material-symbols-outlined text-3xl">account_balance</span>
+                </div>
+                <h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ADIB Valuation</h2>
+            </a>
+        </div>
+        <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="../executive_dashboard_&_kpis/code.html">Dashboard</a>
+                <a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary" href="code.html">Document Intake</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="../field_inspection_management/code.html">Inspections</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="../valuation_&_reinstatement_engine/code.html">Valuations</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="../multi-level_approval_workflow/code.html">Approvals</a>
+                <a class="text-[#111418] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="../submission_&_portal_integration/code.html">Submissions</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-slate-800 text-[#111418] dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANOhAYwL9i_WZoOd07a6g3QxtzmbTB14EVWqiDD4lY2UV8gjZtF0hk3U9k4YfN9YbT9vCLWfg1HxF3nImgyE691yIP1jZbRcqW9tIF3sJZcmr6hmJ157Lub6Fwr9zzUI79FX_fd2fNcJE3uJJ3NiG3YGdMT4YFCVMRWUqNFa_lwuADRXfXvBsX3eJJU13UBeTA5VapoVuK4DSek03KK866z4VZULcLRqS6driwf4tAm4uGaogLmKjZqR-57X8Vx6CTpWTyfK7xSsLb");'></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Header with Inbox -->
+    <div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-100 dark:border-blue-800 px-10 py-2">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-lg">mail</span>
+                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <strong>3 new instructions</strong> synced from Outlook. Next instruction: 
+                    <a href="#" class="text-primary hover:underline">Instruction_4829_Downtown.pdf</a>
+                </span>
+            </div>
+            <a href="#" class="text-primary text-sm font-bold hover:underline flex items-center gap-1">
+                VIEW INBOX
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+
+    <main class="max-w-[1440px] mx-auto p-6 lg:px-10">
+        <!-- Page Header -->
+        <div class="flex items-center gap-4 mb-6">
+            <span class="material-symbols-outlined text-primary text-3xl">description</span>
+            <div>
+                <h1 class="text-2xl font-black text-[#111418] dark:text-white">Title Deed Extraction</h1>
+                <p class="text-[#617589] text-sm">AI-powered document analysis and data extraction</p>
+            </div>
+            <div class="ml-auto flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 px-3 py-1.5 rounded-full border border-green-100 dark:border-green-800">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-wider">DLD API: Connected</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-slate-400">person</span>
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-[#111418] dark:text-white">Ahmed Hassan</p>
+                        <p class="text-[10px] text-[#617589]">Valuation Senior</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <span class="text-primary font-bold text-sm">AH</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Left Panel: Document Viewer -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-medium text-[#617589]">Title_Deed_Scan_4412.pdf</span>
+                        <span class="text-xs text-slate-400">Page 1 of 2</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined text-lg text-slate-500">search</span>
+                        </button>
+                        <span class="text-sm text-slate-500">100%</span>
+                        <button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined text-lg text-slate-500">zoom_in</span>
+                        </button>
+                        <button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined text-lg text-slate-500">refresh</span>
+                        </button>
+                        <button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined text-lg text-slate-500">fullscreen</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Document Preview -->
+                <div class="p-8 bg-slate-100 dark:bg-slate-800 min-h-[600px] flex items-center justify-center">
+                    <div class="bg-white dark:bg-slate-900 rounded-lg shadow-xl p-8 max-w-md w-full border border-slate-200 dark:border-slate-700">
+                        <div class="border-b-4 border-primary pb-4 mb-6">
+                            <h2 class="text-2xl font-black text-[#111418] dark:text-white">TITLE DEED</h2>
+                            <p class="text-sm text-slate-500">Government of Dubai - Land Department</p>
+                        </div>
+                        <div class="flex justify-end mb-6">
+                            <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center">
+                                <span class="material-symbols-outlined text-3xl text-slate-400">qr_code_2</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="inline-flex items-center gap-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">
+                                <span class="material-symbols-outlined text-xs">check_circle</span>
+                                EXTRACTED
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Certificate Number</p>
+                                    <p class="text-sm font-bold text-[#111418] dark:text-white">4412/2923/DLD</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Date of Issue</p>
+                                    <p class="text-sm font-bold text-[#111418] dark:text-white">14-08-2023</p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <h3 class="text-sm font-bold text-[#111418] dark:text-white mb-3">Property Information</h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Plot Number</p>
+                                        <p class="text-sm font-medium text-[#111418] dark:text-white">345-1204</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Property Type</p>
+                                        <p class="text-sm font-medium text-[#111418] dark:text-white">Residential - Apartment</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Gross Internal Area (GIA)</p>
+                                        <p class="text-sm font-medium text-[#111418] dark:text-white">1,240.50 Sq. Ft.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <h3 class="text-sm font-bold text-[#111418] dark:text-white mb-3">Ownership Details</h3>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Full Name of Owner</p>
+                                    <p class="text-sm font-medium text-[#111418] dark:text-white">Mohammed Al-Fayed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: AI Extraction Results -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                        <h2 class="text-lg font-bold text-[#111418] dark:text-white">AI Extraction Results</h2>
+                    </div>
+                    <div class="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">
+                        <span class="material-symbols-outlined text-sm">verified</span>
+                        AI VALIDATED
+                    </div>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- Property Details Section -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="material-symbols-outlined text-primary">apartment</span>
+                            <h3 class="font-bold text-[#111418] dark:text-white">Property Details</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Plot Number</p>
+                                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                    <span class="font-medium text-[#111418] dark:text-white">345-1204</span>
+                                    <div class="flex items-center gap-1 text-green-600 text-xs font-bold">
+                                        <span>99% AI</span>
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Gross Internal Area (GIA)</p>
+                                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                        <span class="font-medium text-[#111418] dark:text-white">1,240.50 Sq. Ft.</span>
+                                        <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">98% AI</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Property Type</p>
+                                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                        <span class="font-medium text-[#111418] dark:text-white">Residential - Apartment</span>
+                                        <span class="text-xs font-bold text-green-600">96% AI</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ownership Information Section -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="material-symbols-outlined text-primary">person</span>
+                            <h3 class="font-bold text-[#111418] dark:text-white">Ownership Information</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Owner Name</p>
+                                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                    <span class="font-medium text-[#111418] dark:text-white">Mohammed Al-Fayed</span>
+                                    <div class="flex items-center gap-1 text-green-600 text-xs font-bold">
+                                        <span>100% AI</span>
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">National ID / Passport</p>
+                                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                        <span class="font-medium text-[#111418] dark:text-white">784-1980-1234567-1</span>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">82% AI</span>
+                                            <span class="material-symbols-outlined text-amber-500 text-sm">warning</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Share Percentage</p>
+                                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                        <span class="font-medium text-[#111418] dark:text-white">100%</span>
+                                        <div class="flex items-center gap-1 text-green-600 text-xs font-bold">
+                                            <span>99%</span>
+                                            <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DLD Registry Check -->
+                    <div class="flex items-center justify-between bg-green-50 dark:bg-green-900/20 p-4 rounded-lg border border-green-100 dark:border-green-800">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-green-500 p-2 rounded-full text-white">
+                                <span class="material-symbols-outlined text-lg">verified</span>
+                            </div>
+                            <div>
+                                <p class="font-bold text-green-700 dark:text-green-400">DLD Registry Check</p>
+                                <p class="text-xs text-green-600 dark:text-green-500">Cross-referenced with Dubai Land Department</p>
+                            </div>
+                        </div>
+                        <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Matched</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
+                    <button class="flex items-center gap-2 px-4 py-2 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined text-lg">flag</span>
+                        Flag Issue
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <button class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-medium rounded-lg hover:bg-green-600 transition-colors">
+                            <span class="material-symbols-outlined text-lg">chat</span>
+                            Notify Client (WhatsApp)
+                        </button>
+                        <div class="text-right text-[10px] text-slate-400">
+                            <p>SHORTCUT</p>
+                            <p>Ctrl + Enter</p>
+                        </div>
+                        <a href="../field_inspection_management/code.html" class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors shadow-lg">
+                            Verify & Proceed
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple page navigation helper
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

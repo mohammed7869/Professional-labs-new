@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login | Professional Labs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#28A9E0",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuC4woRytmOm96uJ4LKEwyGDJ7tKqIHZz-LHH8tN_Kg2wLhlQi0reyQYIwrTwwwSYF4hzRIM0RCXXJR7y_WD7aVzUu6JSxg526iM3O-DwhwE5Ot09BioMpG5p5XBTb76SJ-ShTRbWwC6AqzUkFrtu55BwaFliCNeb3ZYuUdK3CVb3j0ZwNyxl3cbf7nkWKAok03qL-ib5flIOfMSgWYvKuwCo36Ox10Nyd2YSJQYo9XpbMSanITn2Vfk46DGUIt9dAi0HgmgeLqvTf0);
+            background-size: cover;
+            background-position: center
+        }
+    </style>
+</head>
+
+<body
+    class="font-sans antialiased bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+    <button
+        class="fixed top-6 right-6 z-50 p-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all"
+        onclick="toggleDarkMode()">
+        <span class="material-icons text-xl block dark:hidden">dark_mode</span>
+        <span class="material-icons text-xl hidden dark:block">light_mode</span>
+    </button>
+    <div class="flex flex-col md:flex-row w-full min-h-screen">
+        <div
+            class="hidden md:flex md:w-1/2 lg:w-3/5 hero-pattern relative items-center justify-center p-12 overflow-hidden">
+            <div class="relative z-10 text-center max-w-xl">
+                <div class="mb-8 flex justify-center">
+                    <div class="bg-white/95 p-6 rounded-2xl shadow-2xl backdrop-blur-sm">
+                        <img alt="Professional Labs Logo" class="h-16 md:h-24 object-contain" src="./logo.png" />
+                    </div>
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-md">
+                    Excellence in Property Valuation
+                </h1>
+                <p class="text-xl text-slate-100 mb-8 leading-relaxed opacity-90">
+                    Precision, transparency, and professional insights for lab-accurate property inspection and
+                    appraisal.
+                </p>
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="flex -space-x-2">
+                        <img alt="Team member" class="inline-block h-10 w-10 rounded-full ring-2 ring-white"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwvvkiXoMFK_gx5wGBEHL_-_ZH4b2dgVoTg_vKqA6ZUFn8pn9IOnEGk7M8SyWgzz82B9_oot_I-nBEpSJcSYJ-MCLSLrPanJ9TOk42zUcMDTnxix6o15eO5Lroty9C8c67JuBjzN7Ek7Jg37aOQbeoGR79hQtxcB0PxnuUBT970-AAx3l_tnaVKNLwtNZ-NFrE1JZBujTWwFMJ5FrHoz3er-0UjU7XgA6TIMWB2HA4OMBKPrwDFHIQhjRwghW8QW1Zbn15fgF7Kgc" />
+                        <img alt="Team member" class="inline-block h-10 w-10 rounded-full ring-2 ring-white"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_qb9T4miYLUz6B09tvkK5JQaRpHAf6XXBMZIn921p2-wMTWAyiOcHptZQ6hmtqdGNRbbjVn23XGIXIVLgMvv8BXl0zvAhtLo5V1lsti9lOcpwtvfw1YbUTl-LsxQK-oEGWg2XonH55CeijpGGxaG7czhjI1NFi1jhiNuOLNbJXiFGEI8KT0E3dCgPGvsAgAg0ubzjA6kpSbAv6ddPZCGUJzVuzKJE3HInX_8XGPVoDKLbSsG2tMFcWzRgZZgQzJW-zen5txtxa4g" />
+                        <img alt="Team member" class="inline-block h-10 w-10 rounded-full ring-2 ring-white"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfBVRUiAx0Hq1PK3UP3o_Rf07WMunl4x3tadQnuQEGJmYFU4dVeuqy6Q3Oi9foqPwp7xFjCb73MSbX8cYsVcWprr78kc9Ygugv9OcHRjuuSAMM7t9Qc0aMzdoIFT-1ZHNfQEmVYPvrCse-C66bS2jYLPWJjeJWSE3_P8iscBit6UZSOFhVcxUAfpA5YdJttRsGxxmhXyNYsw0b2laZfMfjHuyUO8RpxB3AW8YWjUPC0cBY60a9yQbTNpRr3Sc2b_sYRJ1-AIBqBhA" />
+                    </div>
+                    <span class="text-white font-medium text-sm">Trusted by 2,000+ professionals</span>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/40 to-transparent"></div>
+        </div>
+        <div
+            class="w-full md:w-1/2 lg:w-2/5 flex flex-col justify-center items-center px-6 py-12 bg-white dark:bg-slate-900 shadow-2xl">
+            <div class="w-full max-w-md">
+                <div class="md:hidden flex justify-center mb-10">
+                    <img alt="Professional Labs Logo" class="h-16 object-contain" src="./logo.png" />
+                </div>
+                <div class="mb-10 text-center md:text-left">
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+                        Welcome back
+                    </h2>
+                    <p class="text-slate-500 dark:text-slate-400">
+                        Please enter your details to sign in to your account.
+                    </p>
+                </div>
+                <button onclick="window.location.href='./executive_dashboard_&_kpis/code.html'"
+                    class="w-full flex items-center justify-center gap-3 px-4 py-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm mb-6 group">
+                    <svg class="h-5 w-5" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 0h23v23H0z" fill="#f3f3f3"></path>
+                        <path d="M1 1h10v10H1z" fill="#f35325"></path>
+                        <path d="M12 1h10v10H12z" fill="#81bc06"></path>
+                        <path d="M1 12h10v10H1z" fill="#05a6f0"></path>
+                        <path d="M12 12h10v10H12z" fill="#ffba08"></path>
+                    </svg>
+                    <span>Sign in with Microsoft</span>
+                </button>
+                <div class="relative mb-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <span class="w-full border-t border-slate-200 dark:border-slate-800"></span>
+                    </div>
+                    <div class="relative flex justify-center text-sm uppercase">
+                        <span class="bg-white dark:bg-slate-900 px-4 text-slate-500 dark:text-slate-400 font-medium">Or
+                            continue with</span>
+                    </div>
+                </div>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5" for="email">
+                            Email address
+                        </label>
+                        <div class="relative">
+                            <span
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                                <span class="material-icons text-lg">alternate_email</span>
+                            </span>
+                            <input autocomplete="email"
+                                class="block w-full pl-10 pr-4 py-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none"
+                                id="email" name="email" placeholder="name@company.com" required="" type="email" />
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="password">
+                                Password
+                            </label>
+                            <a class="text-sm font-semibold text-primary hover:opacity-80 transition-opacity" href="#">
+                                Forgot password?
+                            </a>
+                        </div>
+                        <div class="relative">
+                            <span
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                                <span class="material-icons text-lg">lock_outline</span>
+                            </span>
+                            <input autocomplete="current-password"
+                                class="block w-full pl-10 pr-4 py-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none"
+                                id="password" name="password" placeholder="••••••••" required="" type="password" />
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <input
+                            class="h-4 w-4 text-primary focus:ring-primary border-slate-300 dark:border-slate-700 rounded transition-colors cursor-pointer bg-white dark:bg-slate-800"
+                            id="remember-me" name="remember-me" type="checkbox" />
+                        <label class="ml-2 block text-sm text-slate-700 dark:text-slate-300 cursor-pointer"
+                            for="remember-me">
+                            Remember me for 30 days
+                        </label>
+                    </div>
+                    <button onclick="handleLogin(event)"
+                        class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-primary hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all uppercase tracking-wider"
+                        type="submit">
+                        Sign In
+                    </button>
+                </form>
+                <p class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                    Don't have an account?
+                    <a class="font-semibold text-primary hover:opacity-80 transition-opacity" href="#">
+                        Request access
+                    </a>
+                </p>
+                <div
+                    class="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400 dark:text-slate-500">
+                    <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                    <a class="hover:text-primary transition-colors" href="#">Help Center</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            // Simulate login and redirect to role selection
+            window.location.href = './executive_dashboard_&_kpis/code.html';
+        }
+    </script>
+</body>
+
+</html>

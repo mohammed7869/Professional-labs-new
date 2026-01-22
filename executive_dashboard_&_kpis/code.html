@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Executive Dashboard - Property Valuation System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .chart-bar {
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <!-- Wrapper -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+            <div class="p-6">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg">
+                        <span class="material-icons">account_balance</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-primary uppercase">ADIB Val</span>
+                </div>
+                <nav class="space-y-1">
+                    <a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-4 border-primary font-semibold rounded"
+                        href="code.html">
+                        <span class="material-icons text-xl">dashboard</span> Dashboard
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../ai-assisted_document_intake/code.html">
+                        <span class="material-icons text-xl">document_scanner</span> Document Intake
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../field_inspection_management/code.html">
+                        <span class="material-icons text-xl">assignment</span> Inspections
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../valuation_&_reinstatement_engine/code.html">
+                        <span class="material-icons text-xl">analytics</span> Valuations
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../multi-level_approval_workflow/code.html">
+                        <span class="material-icons text-xl">gavel</span> Approvals
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../submission_&_portal_integration/code.html">
+                        <span class="material-icons text-xl">cloud_upload</span> Submissions
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all rounded"
+                        href="../index.html">
+                        <span class="material-icons text-xl">logout</span> Logout
+                    </a>
+                </nav>
+            </div>
+            <div class="mt-auto p-6 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+                        <img alt="Profile" class="w-full h-full object-cover"
+                            data-alt="Corporate executive profile picture"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuANOhAYwL9i_WZoOd07a6g3QxtzmbTB14EVWqiDD4lY2UV8gjZtF0hk3U9k4YfN9YbT9vCLWfg1HxF3nImgyE691yIP1jZbRcqW9tIF3sJZcmr6hmJ157Lub6Fwr9zzUI79FX_fd2fNcJE3uJJ3NiG3YGdMT4YFCVMRWUqNFa_lwuADRXfXvBsX3eJJU13UBeTA5VapoVuK4DSek03KK866z4VZULcLRqS6driwf4tAm4uGaogLmKjZqR-57X8Vx6CTpWTyfK7xSsLb" />
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Executive User</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest">Management</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+            <!-- Header Bar -->
+            <header
+                class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex flex-col">
+                    <h1 class="text-2xl font-extrabold text-slate-800 dark:text-white">Executive Dashboard</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-tighter">DLD Sync: Active
+                            &amp; Secure</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="px-5 py-2.5 text-slate-600 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 transition-all">
+                        <span class="material-icons text-lg">insights</span> Drill Down
+                    </button>
+                    <button
+                        class="px-5 py-2.5 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-primary/90 flex items-center gap-2 transition-all">
+                        <span class="material-icons text-lg">add_circle</span> New Instruction
+                    </button>
+                </div>
+            </header>
+            <div class="p-8">
+                <!-- KPI Tiles -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- KPI: Average TAT -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div
+                            class="w-14 h-14 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded-xl flex items-center justify-center">
+                            <span class="material-icons text-3xl">speed</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 font-medium">Average TAT</p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold">1.8 Days</h3>
+                                <span class="text-xs font-bold text-emerald-500 flex items-center">
+                                    <span class="material-icons text-xs">trending_down</span> 12%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- KPI: Monthly Count -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">Monthly Valuation Count</p>
+                                <h3 class="text-2xl font-bold">350 <span class="text-slate-400 text-lg font-normal">/
+                                        400</span></h3>
+                            </div>
+                            <div
+                                class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center">
+                                <span class="material-icons">task_alt</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mt-4">
+                            <div class="bg-primary h-full rounded-full" style="width: 87.5%"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-2 text-right font-semibold">87.5% OF TARGET REACHED</p>
+                    </div>
+                    <!-- KPI: Total Revenue -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div
+                            class="w-14 h-14 bg-amber-50 dark:bg-amber-900/30 text-amber-600 rounded-xl flex items-center justify-center">
+                            <span class="material-icons text-3xl">payments</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 font-medium">Total Revenue (AED)</p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold">1,240,500</h3>
+                                <span class="text-xs font-bold text-emerald-500 flex items-center">
+                                    <span class="material-icons text-xs">trending_up</span> 8.2%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Analytics Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+                    <!-- UAE Heat Map Container -->
+                    <div
+                        class="lg:col-span-8 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="font-bold text-lg">Geographic Valuation Distribution</h4>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded text-xs font-semibold">Dubai</span>
+                                <span class="px-3 py-1 bg-primary text-white rounded text-xs font-semibold">Abu
+                                    Dhabi</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded text-xs font-semibold">Northern
+                                    Emirates</span>
+                            </div>
+                        </div>
+                        <div
+                            class="relative w-full aspect-video rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+                            <img class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-multiply grayscale"
+                                data-alt="Satellite map view of UAE landscape" data-location="United Arab Emirates"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD83dcuvdCL9naVAzFgU_A0fVzsL2DaNyQxn30BmQsH1aMpl3zfXyLeGweviTmiZ8re67rZ_MLjRojw9afk7R0k6FX-V6ml97bodL15kGsMOVtJu4TB0ExTppQ1SKvsHjfHQWx9ysHLREtZwx5-oaj-t0V5TYb3dpW8tfB6wYg3Sw_7E1KVclgHrrsK7iVHTAG7AlXs2a9lyzbpopQKD_O_g9zCcQa5nf7P4AVUkuA-1hK9dTVaU3ok_qGknlsLL6y-HzF_iMgGE44U" />
+                            <!-- Simulated Heat Map Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+                            <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-red-500/40 rounded-full blur-2xl"></div>
+                            <div class="absolute top-1/4 right-1/4 w-32 h-32 bg-orange-500/40 rounded-full blur-3xl">
+                            </div>
+                            <div class="absolute bottom-1/3 right-1/2 w-20 h-20 bg-yellow-500/40 rounded-full blur-2xl">
+                            </div>
+                            <div class="relative z-10 text-center">
+                                <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Embedded Power BI
+                                    Interface</p>
+                                <p class="text-slate-600 dark:text-slate-300 font-medium">Live Heatmap Visualization
+                                    Active</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Efficiency Gains Chart -->
+                    <div
+                        class="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <h4 class="font-bold text-lg mb-6">Efficiency Gains</h4>
+                        <p class="text-sm text-slate-500 mb-8">Manual vs AI-Powered Valuation Processing (Hours)</p>
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold uppercase mb-2">
+                                    <span>Manual Process</span>
+                                    <span>48h</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-6 rounded-md overflow-hidden">
+                                    <div class="bg-slate-400 h-full rounded-md" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold uppercase mb-2 text-primary">
+                                    <span>AI Integrated Process</span>
+                                    <span>4.2h</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-6 rounded-md overflow-hidden">
+                                    <div class="bg-primary h-full rounded-md" style="width: 10%"></div>
+                                </div>
+                                <p class="text-[10px] mt-2 font-bold text-emerald-500 uppercase">91% Speed improvement
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-12 p-4 bg-primary/5 rounded-lg border border-primary/10">
+                            <p class="text-xs font-semibold text-primary leading-relaxed">
+                                <span class="material-icons align-middle text-sm mr-1">info</span>
+                                AI models have processed 1,240 cases this quarter with 99.8% accuracy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Case Priority List Table -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                    <div
+                        class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <h4 class="font-bold text-lg">Case Priority List</h4>
+                        <button class="text-primary text-sm font-bold hover:underline">View All Cases</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Case
+                                        ID</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                        Location</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                        Current Signatory</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                        Urgency</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                        Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">#AD-99234</span>
+                                    </td>
+                                    <td class="px-6 py-4 flex items-center gap-2">
+                                        <span class="material-icons text-slate-400 text-sm">place</span>
+                                        <span class="text-sm font-medium">Yas Island, Abu Dhabi</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-slate-200"></div>
+                                            <span class="text-sm">Ahmed Al-Mansoori</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">Critical</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-primary font-bold text-sm">Review</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">#DXB-88210</span>
+                                    </td>
+                                    <td class="px-6 py-4 flex items-center gap-2">
+                                        <span class="material-icons text-slate-400 text-sm">place</span>
+                                        <span class="text-sm font-medium">Downtown Dubai</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-slate-200"></div>
+                                            <span class="text-sm">Sarah Jenkins</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">High</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-primary font-bold text-sm">Review</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">#SHJ-77102</span>
+                                    </td>
+                                    <td class="px-6 py-4 flex items-center gap-2">
+                                        <span class="material-icons text-slate-400 text-sm">place</span>
+                                        <span class="text-sm font-medium">Al Majaz, Sharjah</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-slate-200"></div>
+                                            <span class="text-sm">Khalid Ibrahim</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">Normal</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-primary font-bold text-sm">Review</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

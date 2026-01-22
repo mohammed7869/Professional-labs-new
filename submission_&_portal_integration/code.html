@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Submission & Portal Integration | ADIB</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#137fec", "background-light": "#f6f7f8", "background-dark": "#101922" },
+                    fontFamily: { "display": ["Manrope", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+            <div class="p-6">
+                <a href="../index.html" class="flex items-center gap-3 mb-8 hover:opacity-80">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined">account_balance</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg text-primary">ADIB</span>
+                        <p class="text-[10px] text-slate-500 uppercase">Digitization System</p>
+                    </div>
+                </a>
+                <nav class="space-y-1">
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded"
+                        href="../executive_dashboard_&_kpis/code.html">
+                        <span class="material-symbols-outlined text-xl">dashboard</span> Dashboard
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded"
+                        href="../field_inspection_management/code.html">
+                        <span class="material-symbols-outlined text-xl">description</span> Property Assessment
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded"
+                        href="../ai-assisted_document_intake/code.html">
+                        <span class="material-symbols-outlined text-xl">document_scanner</span> Digitization
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary font-semibold rounded"
+                        href="code.html">
+                        <span class="material-symbols-outlined text-xl">hub</span> Integrations
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded" href="#">
+                        <span class="material-symbols-outlined text-xl">history</span> Audit Log
+                    </a>
+                </nav>
+            </div>
+            <div class="mt-auto p-6">
+                <button
+                    class="w-full flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-lg font-bold">
+                    <span class="material-symbols-outlined">add</span> New Valuation
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <div class="px-8 py-6 border-b border-slate-200 bg-white">
+                <div class="text-sm text-slate-500 mb-2">Valuation / Assessment / <span
+                        class="text-primary font-medium">Finalize</span></div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h1 class="text-2xl font-black">Submission & Portal Integration</h1>
+                        <p class="text-slate-500 text-sm">Real-time government integration and final submission portal
+                        </p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg font-medium">
+                            <span class="material-symbols-outlined text-lg">download</span> Export Full Audit Log
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-lg font-bold">Submit
+                            to Portals</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <!-- Status Cards -->
+                <div class="grid grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white rounded-xl border border-slate-200 p-4">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Integration Health</p>
+                        <p class="text-2xl font-black text-green-600">100%</p>
+                        <p class="text-sm font-medium text-green-600">Secure</p>
+                        <p class="text-xs text-slate-400 mt-1">+0.2% latency improvement</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-slate-200 p-4">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">AI Confidence Score</p>
+                        <p class="text-2xl font-black text-primary">98.4%</p>
+                        <p class="text-xs text-green-500">+1.5% model precision</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-slate-200 p-4">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Sync Status</p>
+                        <p class="text-2xl font-black">Live</p>
+                        <p class="text-xs text-slate-400">Last sync: 2m ago</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-slate-200 p-4">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider">Queue Position</p>
+                        <p class="text-2xl font-black">Ready</p>
+                        <p class="text-xs text-slate-400">0 assessments pending</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <!-- Integration Status Log -->
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-xl border border-slate-200 p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold">Integration Status Log</h3>
+                                <span class="material-symbols-outlined text-slate-400">expand_less</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">Ajman Land Department</p>
+                                        <p class="text-xs text-slate-500">API Connection established. Records matched
+                                        </p>
+                                        <p class="text-[10px] text-slate-400">Today, 10:42 AM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">Oracle Sync</p>
+                                        <p class="text-xs text-slate-500">Financial GL updated. ERP handshake successful
+                                        </p>
+                                        <p class="text-[10px] text-slate-400">Today, 10:14 AM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-amber-600 text-sm animate-spin">sync</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">Dubai Land Department</p>
+                                        <p class="text-xs text-slate-500">Waiting for final token validation...</p>
+                                        <p class="text-[10px] text-primary">Processing</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-6">
+                            <h3 class="font-bold mb-4">Final Notification Log</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                                    <div
+                                        class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white">
+                                        <span class="material-symbols-outlined text-sm">chat</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm">WhatsApp Delivery</p>
+                                        <p class="text-xs text-slate-500">Sent to +971 50 *** 4210</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-green-600">DELIVERED</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                                    <div
+                                        class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                                        <span class="material-symbols-outlined text-sm">email</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm">Email Notification</p>
+                                        <p class="text-xs text-slate-500">To client_services@adib.ae</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-500">SENT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Preview -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">description</span>
+                                <div>
+                                    <h3 class="font-bold">DLD Certificate Preview</h3>
+                                    <p class="text-xs text-slate-500">CERT-DXB-99870-2024</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="p-2 hover:bg-slate-100 rounded"><span
+                                        class="material-symbols-outlined text-slate-500">search</span></button>
+                                <button class="p-2 hover:bg-slate-100 rounded"><span
+                                        class="material-symbols-outlined text-slate-500">print</span></button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-6 border-2 border-slate-200">
+                            <div class="border-t-4 border-primary pt-4 mb-6">
+                                <h2 class="text-xl font-black text-slate-700">DLD CERTIFICATE</h2>
+                                <p class="text-xs text-slate-400 italic">Official Property Document</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase">Owner Name</p>
+                                    <p class="font-bold">Al Jazirah Investment Group L.L.C</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-[10px] text-slate-400 uppercase">Plot Number</p>
+                                        <p class="font-bold">345-1209</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-slate-400 uppercase">Area Size</p>
+                                        <p class="font-bold">12,450 sq. ft.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase">Asset Valuation (AI Estimated)</p>
+                                    <p class="text-2xl font-black text-primary">AED 4,250,000.00</p>
+                                </div>
+                            </div>
+                            <div class="mt-8 pt-4 border-t border-slate-200 flex justify-center">
+                                <div class="w-16 h-16 bg-slate-200 rounded flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-slate-400">qr_code_2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center text-xs text-slate-400">
+                            Page: 1 of 1 • 🔒 Encrypted Document • Ref: 2024-ADIB-VAL-9012
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
